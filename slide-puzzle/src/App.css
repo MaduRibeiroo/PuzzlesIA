@@ -1,35 +1,88 @@
+.app {
+  font-family: Arial, sans-serif;
+  padding: 16px;
+}
+
 .container {
-  text-align: center;
-  margin-top: 40px;
-  font-family: sans-serif;
-}
-
-.board {
-  display: grid;
-  grid-template-columns: repeat(3, 80px);
-  grid-gap: 10px;
+  display: flex;
+  gap: 40px;
   justify-content: center;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
-.cell {
-  width: 80px;
-  height: 80px;
-  background-color: #f0f0f0;
-  line-height: 80px;
-  font-size: 24px;
-  font-weight: bold;
-  border: 2px solid #ccc;
+.painel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.painel-direita {
+  min-width: 420px;
+}
+
+.tabuleiro {
+  display: grid;
+  grid-template-columns: repeat(3, 70px);
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.peca {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border-radius: 6px;
+  border: 1px solid #666;
+  background: #eee;
   cursor: pointer;
-  transition: background-color 0.2s;
+  user-select: none;
+  transition: opacity 0.3s ease;
 }
 
-.cell:hover {
-  background-color: #ddd;
-}
-
-.empty {
-  background-color: #333;
-  color: white;
+.peca.vazio {
+  background: #fff;
+  border: 1px dashed #bbb;
   cursor: default;
+}
+
+.peca.animando {
+  opacity: 0.85;
+}
+
+.botoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.relatorio {
+  margin-top: 12px;
+  text-align: left;
+}
+
+.relatorio ol {
+  padding-left: 20px;
+}
+
+.relatorio li {
+  margin-bottom: 6px;
+}
+
+.estatisticas {
+  margin-top: 12px;
+}
+
+.dica {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #555;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
